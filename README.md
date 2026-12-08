@@ -50,7 +50,7 @@ graph LR
     end
     
     subgraph Feldolgozás
-        D[detector_node<br/>Polar Slicing & Slope Est.]
+        D[detector_node<br/>Poláris szektorbontás és lejtésbecslés]
     end
     
     subgraph Kimeneti Topicok
