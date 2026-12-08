@@ -114,11 +114,28 @@ private:
         add_part(3, -1.6, 0.0, -0.22, 0.15, 1.65, 0.65, 0.05f, 0.05f, 0.05f, 1.0f);
         add_part(4, 0.55, 0.0, -0.85, 0.25, 1.80, 0.35, 0.08f, 0.08f, 0.08f, 1.0f);
 
-        // 4 Terepkerek
-        add_part(5,  0.0,  0.96, -1.15, 0.88, 0.38, 0.88, 0.05f, 0.05f, 0.05f, 1.0f);
-        add_part(6,  0.0, -0.96, -1.15, 0.88, 0.38, 0.88, 0.05f, 0.05f, 0.05f, 1.0f);
-        add_part(7, -2.4,  0.96, -1.15, 0.88, 0.38, 0.88, 0.05f, 0.05f, 0.05f, 1.0f);
-        add_part(8, -2.4, -0.96, -1.15, 0.88, 0.38, 0.88, 0.05f, 0.05f, 0.05f, 1.0f);
+        // 4 Terepkerek + forgo felnicsillagok
+        double wa = world_x_ / 0.44, wx[4] = {0.0, 0.0, -2.4, -2.4}, wy[4] = {0.96, -0.96, 0.96, -0.96};
+        for (int i = 0; i < 4; ++i) {
+            visualization_msgs::msg::Marker t;
+            t.header.frame_id = "base_link"; t.header.stamp = stamp; t.ns = "pickup"; t.id = 5 + i;
+            t.type = visualization_msgs::msg::Marker::CYLINDER; t.action = visualization_msgs::msg::Marker::ADD;
+            t.pose.position.x = wx[i]; t.pose.position.y = wy[i]; t.pose.position.z = -1.15;
+            t.pose.orientation.x = 0.7071068; t.pose.orientation.w = 0.7071068;
+            t.scale.x = 0.88; t.scale.y = 0.88; t.scale.z = 0.38;
+            t.color.r = 0.06f; t.color.g = 0.06f; t.color.b = 0.06f; t.color.a = 1.0f;
+            truck.markers.push_back(t);
+            for (int s = 0; s < 2; ++s) {
+                double a = wa + s * 1.5707963;
+                visualization_msgs::msg::Marker sp = t;
+                sp.id = 20 + i * 2 + s; sp.type = visualization_msgs::msg::Marker::CUBE;
+                sp.pose.position.y = wy[i] + (wy[i] > 0 ? 0.195 : -0.195);
+                sp.pose.orientation.x = 0.0; sp.pose.orientation.y = std::sin(a * 0.5); sp.pose.orientation.w = std::cos(a * 0.5);
+                sp.scale.x = 0.56; sp.scale.y = 0.025; sp.scale.z = 0.08;
+                sp.color.r = 0.78f; sp.color.g = 0.80f; sp.color.b = 0.84f;
+                truck.markers.push_back(sp);
+            }
+        }
 
         // Fenyszorok
         add_part(9,  0.48,  0.68, -0.65, 0.12, 0.35, 0.18, 1.0f, 0.95f, 0.65f, 1.0f);
