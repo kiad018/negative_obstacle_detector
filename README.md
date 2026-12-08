@@ -45,19 +45,19 @@ Valós idejű autonóm terepjáró szoftvercsomag negatív tereptárgyak (árkok
 
 ```mermaid
 graph LR
-    subgraph Bemenet
-        PC[/points_raw<br/>PointCloud2/]
+    subgraph Bemenet [1. Bemenet]
+        PC[3D LiDAR Pontfelhő<br/>points_raw]
     end
     
-    subgraph Feldolgozás
-        D[detector_node<br/>Poláris szektorbontás és lejtésbecslés]
+    subgraph Feldolgozas [2. Feldolgozás]
+        D([detector_node<br/>Poláris szektorbontás<br/>és lejtésbecslés])
     end
     
-    subgraph Kimeneti Topicok
-        D --> M[/negative_obstacles_marker<br/>MarkerArray/]
-        D --> W[/hazard_warning<br/>Bool/]
-        D --> DIST[/hazard_distance<br/>Float32/]
-        D --> SLP[/terrain_slope_pct<br/>Float32/]
+    subgraph Kimenet [3. Kimeneti Topicok]
+        D --> M[3D Akadályok és HUD<br/>negative_obstacles_marker]
+        D --> W[Veszélyjelzés<br/>hazard_warning]
+        D --> DIST[Akadály távolsága<br/>hazard_distance]
+        D --> SLP[Tereplejtés %<br/>terrain_slope_pct]
     end
     
     PC --> D
